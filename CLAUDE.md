@@ -279,9 +279,11 @@ sans le dire. Une frappe dans la description n'est donc pas un envoi ; c'est
 la dernière version qui part. `regler_presence` ne bloque jamais, Discord
 absent ou figé.
 
-L'identifiant de l'application vient de la construction
-(`GW2RP_DISCORD_ID`, variable du dépôt lue par `publier.yml`) : une version
-construite sans lui n'a pas de présence, et la principale le dit.
+L'identifiant de l'application est **écrit dans le code** (`ID_PAR_DEFAUT`,
+`discord.rs`) : il est public, le hub le sert dans chaque page de
+l'activité. La construction peut le remplacer (`GW2RP_DISCORD_ID`, variable
+ou secret du dépôt lu par `publier.yml`), jamais le retirer : la v1.6.0 est
+partie sans présence parce que la variable n'avait pas été lue.
 
 Trois réglages (`discord` dans le magasin) : la présence, **allumée** par
 défaut ; la carte, **éteinte** par défaut — une position ne se partage que

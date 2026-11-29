@@ -12,11 +12,18 @@ use serde::Serialize;
 use serde_json::Value;
 use tauri::State;
 
-/// L'application Discord du hub, celle de l'activité : son nom s'affiche dans
-/// « Joue à … », et son image `gw2rp` à côté. L'identifiant est public — il
-/// figure dans chaque lien d'invitation —, mais il vient de la construction :
-/// une version construite sans lui n'a pas de présence, et le dit.
-const ID_APPLICATION: Option<&str> = option_env!("GW2RP_DISCORD_ID");
+/// L'application Discord du hub, celle de l'activité (« GW2 Roleplay ») : son
+/// nom s'affiche dans « Joue à … », et son image `gw2rp` à côté.
+/// L'identifiant est public — le hub le sert dans chaque page de l'activité —,
+/// donc il s'écrit ici. La construction peut en donner un autre
+/// (`GW2RP_DISCORD_ID`) ; vide ou absente, elle ne retire pas la présence :
+/// la v1.6.0 est partie sans elle, la variable du dépôt n'ayant pas été lue.
+const ID_PAR_DEFAUT: &str = "1576667850956079114";
+
+const ID_APPLICATION: Option<&str> = match option_env!("GW2RP_DISCORD_ID") {
+    Some(id) if !id.is_empty() => Some(id),
+    _ => Some(ID_PAR_DEFAUT),
+};
 
 pub struct Discord(Option<Presence>);
 
